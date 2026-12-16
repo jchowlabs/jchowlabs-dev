@@ -5,9 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Proofpoint AI Learning Instructor</title>
 
-  <!-- ===== Configuration: the ElevenLabs agent this page calls ===== -->
+  <!-- ===== Configuration: the ElevenLabs agents this page can call ===== -->
   <script>
-    window.PROOFPOINT_AGENT_ID = "agent_0401m99cdav8e2wvnh48mscm1201";
+    // The agents shown in the picker. Paste each one's agent_id here.
+    // NOTE: both point at the same agent for now so you can test the flow —
+    // swap the second id for the Varonis agent_id when you have it.
+    window.PROOFPOINT_AGENTS = [
+      { label: "Proofpoint", id: "agent_0401m99cdav8e2wvnh48mscm1201" },
+      { label: "Varonis",    id: "agent_0401m99cdav8e2wvnh48mscm1201" }, // TODO: replace with Varonis agent_id
+    ];
+
+    // Agent dialled by default (before any pick). Keep as the first one.
+    window.PROOFPOINT_AGENT_ID = window.PROOFPOINT_AGENTS[0].id;
+
     // Orb gradient: [deeper color, lighter color]. Try ["#9B7BFF","#E2D8FF"] (violet) or ["#55C489","#CDEFDC"] (green).
     window.PROOFPOINT_ORB_COLORS = ["#5C9CED", "#BFD8F7"];
     window.PROOFPOINT_ORB_DARK = false; // true = ElevenLabs dark-mode orb
@@ -47,7 +57,7 @@
     .brand { display: flex; align-items: center; gap: 10px; align-self: stretch; max-width: 960px; width: 100%; margin: 0 auto; }
     .brand-mark { width: 14px; height: 14px; border-radius: 4px; background: var(--blue); }
     .brand-name { font-weight: 700; letter-spacing: -0.01em; }
-    .brand-sub { color: var(--muted); font-size: 14px; padding-left: 10px; border-left: 1px solid var(--line); }
+    .brand-sub { color: var(--muted); font-size: 14px; }
 
     .stage {
       flex: 1;
@@ -5043,7 +5053,7 @@ function OrbCanvas({agentState:st,getInputVolume:gi,getOutputVolume:go,className
   },[]);
   return (0,ei.jsx)("canvas",{ref:cv,className:cn,role:"img","aria-label":"AI instructor voice orb"});
 }
-function mpe(){let[n,e]=(0,kd.useState)(null),[t,i]=(0,kd.useState)(!1),r=DD({onError:g=>{e(typeof g=="string"?g:"Something went wrong with the call.")}}),{status:s,isSpeaking:a}=r,o=s==="connected",c=s==="connecting"||t,d=(0,kd.useMemo)(()=>c?"thinking":o?a?"talking":"listening":null,[c,o,a]),f=(0,kd.useCallback)(async()=>{if(e(null),!yX){e("No agent ID set. Add it near the top of this file.");return}try{i(!0),(await navigator.mediaDevices.getUserMedia({audio:!0})).getTracks().forEach(b=>b.stop())}catch{i(!1),e("Microphone access is needed to talk to the instructor.");return}i(!1),r.startSession({agentId:yX,connectionType:"webrtc",dynamicVariables:{current_date:ppe()}})},[r]),h=(0,kd.useCallback)(()=>{r.endSession()},[r]),m=c?"Connecting\u2026":o?a?"Instructor is speaking":"Listening":"Ready when you are";return(0,ei.jsxs)("main",{className:"shell",children:[(0,ei.jsxs)("header",{className:"brand",children:[(0,ei.jsx)("span",{className:"brand-mark","aria-hidden":"true"}),(0,ei.jsx)("span",{className:"brand-name",children:"Proofpoint"}),(0,ei.jsx)("span",{className:"brand-sub",children:"AI Learning Instructor"})]}),(0,ei.jsxs)("section",{className:"stage",children:[(0,ei.jsxs)("div",{className:`orb-wrap ${o?"is-live":""}`,children:[(0,ei.jsx)(OrbCanvas,{agentState:d,getInputVolume:r.getInputVolume,getOutputVolume:r.getOutputVolume,className:"orb"}),(0,ei.jsx)("div",{className:"controls",children:(0,ei.jsx)("button",{className:`call-toggle ${o?"is-live":c?"is-busy":"is-idle"}`,onClick:o||s==="connecting"?h:f,disabled:t||s==="disconnecting","aria-label":o||c?"End call":"Start call",title:o||c?"End call":"Start call",children:(0,ei.jsx)("span",{className:"icon",children:o||c?(0,ei.jsx)(vpe,{}):(0,ei.jsx)(gpe,{})})})})]}),(0,ei.jsx)("p",{className:"sr-only","aria-live":"polite",children:m}),(0,ei.jsx)("p",{className:"hint",children:"Ask about Proofpoint's products, partners, competitors and threats."}),n&&(0,ei.jsx)("p",{className:"error",children:n})]})]})}function gpe(){return(0,ei.jsx)("svg",{width:"22",height:"22",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:(0,ei.jsx)("path",{d:"M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"})})}function vpe(){return(0,ei.jsxs)("svg",{width:"22",height:"22",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:[(0,ei.jsx)("path",{d:"M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.4 19.4 0 0 1-3.33-2.67m-2.67-3.34a19.8 19.8 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"}),(0,ei.jsx)("line",{x1:"23",y1:"1",x2:"1",y2:"23"})]})}(0,bX.createRoot)(document.getElementById("root")).render((0,ei.jsx)(ND,{children:(0,ei.jsx)(mpe,{})}));})();
+function mpe(){let[n,e]=(0,kd.useState)(null),[t,i]=(0,kd.useState)(!1),r=DD({onError:g=>{e(typeof g=="string"?g:"Something went wrong with the call.")}}),{status:s,isSpeaking:a}=r,o=s==="connected",c=s==="connecting"||t,d=(0,kd.useMemo)(()=>c?"thinking":o?a?"talking":"listening":null,[c,o,a]),f=(0,kd.useCallback)(async()=>{if(e(null),!yX){e("No agent ID set. Add it near the top of this file.");return}try{i(!0),(await navigator.mediaDevices.getUserMedia({audio:!0})).getTracks().forEach(b=>b.stop())}catch{i(!1),e("Microphone access is needed to talk to the instructor.");return}i(!1),r.startSession({agentId:(window.PROOFPOINT_AGENT_ID||yX),connectionType:"webrtc",dynamicVariables:{current_date:ppe()}})},[r]),h=(0,kd.useCallback)(()=>{r.endSession()},[r]),m=c?"Connecting\u2026":o?a?"Instructor is speaking":"Listening":"Ready when you are";return(0,ei.jsxs)("main",{className:"shell",children:[(0,ei.jsxs)("header",{className:"brand",children:[(0,ei.jsx)("span",{className:"brand-mark","aria-hidden":"true"}),(0,ei.jsx)("span",{className:"brand-sub",children:"AI Learning Instructor"})]}),(0,ei.jsxs)("section",{className:"stage",children:[(0,ei.jsxs)("div",{className:`orb-wrap ${o?"is-live":""}`,children:[(0,ei.jsx)(OrbCanvas,{agentState:d,getInputVolume:r.getInputVolume,getOutputVolume:r.getOutputVolume,className:"orb"}),(0,ei.jsx)("div",{className:"controls",children:(0,ei.jsx)("button",{className:`call-toggle ${o?"is-live":c?"is-busy":"is-idle"}`,onClick:o||s==="connecting"?h:f,disabled:t||s==="disconnecting","aria-label":o||c?"End call":"Start call",title:o||c?"End call":"Start call",children:(0,ei.jsx)("span",{className:"icon",children:o||c?(0,ei.jsx)(vpe,{}):(0,ei.jsx)(gpe,{})})})})]}),(0,ei.jsx)("p",{className:"sr-only","aria-live":"polite",children:m}),(0,ei.jsx)("p",{className:"hint",children:"Ask anything about product knowledge."}),n&&(0,ei.jsx)("p",{className:"error",children:n})]})]})}function gpe(){return(0,ei.jsx)("svg",{width:"22",height:"22",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:(0,ei.jsx)("path",{d:"M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"})})}function vpe(){return(0,ei.jsxs)("svg",{width:"22",height:"22",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:[(0,ei.jsx)("path",{d:"M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.4 19.4 0 0 1-3.33-2.67m-2.67-3.34a19.8 19.8 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"}),(0,ei.jsx)("line",{x1:"23",y1:"1",x2:"1",y2:"23"})]})}(0,bX.createRoot)(document.getElementById("root")).render((0,ei.jsx)(ND,{children:(0,ei.jsx)(mpe,{})}));})();
 /*! Bundled license information:
 
 react/cjs/react.production.js:
@@ -5161,5 +5171,108 @@ three/build/three.module.js:
   *)
 */
 </script>
+
+  <!-- ===== Agent picker: subtle dropdown over the call button ===== -->
+  <style>
+    #agentMenu {
+      position: fixed; z-index: 9999;
+      transform: translate(-50%, -100%) scale(.96);
+      transform-origin: bottom center;
+      background: var(--surface, #fff);
+      border: 1px solid var(--line, #dbe3f2);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px -12px rgba(31,45,61,.30);
+      padding: 6px;
+      min-width: 188px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .16s ease, transform .16s ease;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    #agentMenu.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -100%) scale(1); }
+    #agentMenu .menu-label {
+      font-size: 11px; letter-spacing: .05em; text-transform: uppercase;
+      color: var(--muted, #6d706d); padding: 7px 10px 5px;
+    }
+    #agentMenu button {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      background: none; border: 0; text-align: left; cursor: pointer;
+      padding: 10px 12px; border-radius: 9px;
+      font-size: 15px; font-weight: 500; color: var(--ink, #202220);
+      transition: background .12s ease;
+    }
+    #agentMenu button:hover { background: #f1f6ff; }
+    #agentMenu button .dot { width: 9px; height: 9px; border-radius: 50%; background: #16a34a; flex: none; }
+    #agentMenu::after {
+      content: ""; position: absolute; left: 50%; bottom: -6px;
+      width: 12px; height: 12px; background: var(--surface, #fff);
+      border-right: 1px solid var(--line, #dbe3f2);
+      border-bottom: 1px solid var(--line, #dbe3f2);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    @media (prefers-reduced-motion: reduce) { #agentMenu { transition: none; } }
+  </style>
+  <script>
+    (function () {
+      var AGENTS = window.PROOFPOINT_AGENTS || [];
+      var allowThrough = false; // set right before we re-click the real button to let the call start
+
+      // Build the menu once, outside #root so React never removes it.
+      var menu = document.createElement("div");
+      menu.id = "agentMenu";
+      var lbl = document.createElement("div");
+      lbl.className = "menu-label";
+      lbl.textContent = "Choose Agent";
+      menu.appendChild(lbl);
+      AGENTS.forEach(function (a) {
+        var b = document.createElement("button");
+        b.type = "button";
+        var dot = document.createElement("span"); dot.className = "dot";
+        b.appendChild(dot);
+        b.appendChild(document.createTextNode(a.label));
+        b.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          window.PROOFPOINT_AGENT_ID = a.id; // read live by startSession (see config + bundle edit)
+          closeMenu();
+          allowThrough = true;
+          var btn = document.querySelector(".call-toggle");
+          if (btn) btn.click(); // start the call with the chosen agent
+        });
+        menu.appendChild(b);
+      });
+      document.body.appendChild(menu);
+
+      function isActive(btn) {
+        return btn.classList.contains("is-live") || btn.classList.contains("is-busy");
+      }
+      function openMenu(btn) {
+        var r = btn.getBoundingClientRect();
+        menu.style.left = (r.left + r.width / 2) + "px";
+        menu.style.top = (r.top - 12) + "px";
+        menu.classList.add("open");
+      }
+      function closeMenu() { menu.classList.remove("open"); }
+
+      // Capture-phase listener: fires before React's handlers on #root, so we can
+      // intercept the green (idle) tap and show the picker instead of dialing.
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var btn = t && t.closest ? t.closest(".call-toggle") : null;
+        if (btn) {
+          if (allowThrough) { allowThrough = false; return; } // our re-click -> let React dial
+          if (isActive(btn)) { closeMenu(); return; }          // in a call -> let React hang up
+          e.preventDefault();
+          e.stopPropagation();
+          if (menu.classList.contains("open")) closeMenu(); else openMenu(btn);
+          return;
+        }
+        // Click anywhere else closes an open menu.
+        if (menu.classList.contains("open") && !(t.closest && t.closest("#agentMenu"))) closeMenu();
+      }, true);
+
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+      window.addEventListener("resize", closeMenu);
+      window.addEventListener("scroll", closeMenu, true);
+    })();
+  </script>
 </body>
 </html>
